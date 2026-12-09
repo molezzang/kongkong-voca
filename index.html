@@ -420,15 +420,15 @@ $('#picks').onclick=e=>{const b=e.target.closest('.pc');if(!b)return;S.char=b.da
 /* ---------- 지도 ---------- */
 const STAGES=[
  {k:'card',nm:'단어 카드',d:'뜻을 보고 떠올린 뒤 카드를 뒤집어요. 자동 재생도 돼요',time:0},
- {k:'puzzle',nm:'글자 퍼즐',d:'섞인 알파벳을 순서대로 톡톡',time:120},
- {k:'balloon',nm:'풍선 터뜨리기',d:'뜻에 맞는 영어 풍선을 날아가기 전에 톡!',time:100},
- {k:'mole',nm:'두더지 잡기',d:'맞는 단어를 든 두더지만 콩!',time:90},
- {k:'blank',nm:'빈칸 채우기',d:'빠진 알파벳 하나를 골라요',time:70},
- {k:'memory',nm:'짝 맞추기',d:'카드를 뒤집어 한국어와 영어 짝을 찾아요',time:100},
- {k:'ox',nm:'OX 스피드',d:'뜻과 단어가 맞으면 O, 틀리면 X! 빨리빨리',time:45},
- {k:'hear',nm:'듣고 뜻 고르기',d:'영어 소리를 듣고 맞는 뜻을 골라요',time:70},
- {k:'link',nm:'줄 잇기',d:'한국어와 영어를 짝지어 줄을 이어요',time:90},
- {k:'boss',nm:'보스전',d:'먹구름 대왕을 물리쳐라! 틀리면 하트가 하나씩 줄어요',time:75}];
+ {k:'puzzle',nm:'글자 퍼즐',d:'섞인 알파벳을 순서대로 톡톡',time:30},
+ {k:'balloon',nm:'풍선 터뜨리기',d:'뜻에 맞는 영어 풍선을 날아가기 전에 톡!',time:30},
+ {k:'mole',nm:'두더지 잡기',d:'맞는 단어를 든 두더지만 콩!',time:30},
+ {k:'blank',nm:'빈칸 채우기',d:'빠진 알파벳 하나를 골라요',time:25},
+ {k:'memory',nm:'짝 맞추기',d:'카드를 뒤집어 한국어와 영어 짝을 찾아요',time:30},
+ {k:'ox',nm:'OX 스피드',d:'뜻과 단어가 맞으면 O, 틀리면 X! 빨리빨리',time:20},
+ {k:'hear',nm:'듣고 뜻 고르기',d:'영어 소리를 듣고 맞는 뜻을 골라요',time:25},
+ {k:'link',nm:'줄 잇기',d:'한국어와 영어를 짝지어 줄을 이어요',time:30},
+ {k:'boss',nm:'보스전',d:'먹구름 대왕을 물리쳐라! 틀리면 하트가 하나씩 줄어요',time:30}];
 const sk=(t,i)=>S.stage[t+'-'+i]||0;
 const unlocked=(t,i)=>i===0||sk(t,i-1)>=1;
 function showMap(){show('map');$('#starN').textContent='씨앗 '+S.stars;
@@ -519,14 +519,14 @@ puzzle(){G.q=()=>{const it=cur(),A=guard(),L=it.en.split('');let sh=shuf(L),g=0,
   tries++;miss(it);$('#sl').classList.add('no');setTimeout(()=>{if(!A())return;$('#sl').classList.remove('no');if(tries>=2){done=true;sl.forEach((s,k)=>{s.textContent=L[k];s.classList.add('f')});speak(it.en);mood('sad',`정답은 "${it.en}"!`);later(nextQ,1600)}else{fill.length=0;document.querySelectorAll('.tile').forEach(t=>t.classList.remove('u'));draw();$('#ht').innerHTML=`힌트: 첫 글자는 <span class="en">${esc(it.en[0])}</span>`}},450)};
  $('#sl').onclick=e=>{const s=e.target.closest('.slot');if(!s||done)return;const k=sl.indexOf(s);if(fill[k]==null)return;document.querySelector(`.tile[data-k="${fill[k]}"]`).classList.remove('u');fill[k]=null;draw()}};G.q()},
 balloon(){const BC=['#ff8fa3','#ffd84d','#8fd46a','#8fc9ff'];G.q=()=>{const it=cur(),A=guard(),os=shuf([it.en,...otherW(it,3).map(o=>o.en)]);let done=false;const fast=()=>document.body.classList.contains('alarm')?.75:1;
- stage(`<div class="sheet q" style="padding:12px 16px">${qTop(it,'이 뜻의 영어 풍선을 톡!')}</div><div class="sky" id="sky">${os.map((o,k)=>`<button class="bl" data-w="${esc(o)}" style="left:${3+k*24.5}%;--c:${BC[k]};animation-duration:${((6.6+Math.random()*1.6)*fast()).toFixed(2)}s;animation-delay:${(k*.2+Math.random()*.4).toFixed(2)}s"><span class="en">${esc(o)}</span></button>`).join('')}</div>`);
+ stage(`<div class="sheet q" style="padding:12px 16px">${qTop(it,'이 뜻의 영어 풍선을 톡!')}</div><div class="sky" id="sky">${os.map((o,k)=>`<button class="bl" data-w="${esc(o)}" style="left:${3+k*24.5}%;--c:${BC[k]};animation-duration:${((4.2+Math.random()*1)*fast()).toFixed(2)}s;animation-delay:${(k*.2+Math.random()*.4).toFixed(2)}s"><span class="en">${esc(o)}</span></button>`).join('')}</div>`);
  const sky=$('#sky'),freeze=b=>{b.style.bottom=getComputedStyle(b).bottom};
  sky.onclick=e=>{const b=e.target.closest('.bl');if(!b||done||!A()||b.classList.contains('pp'))return;freeze(b);if(b.dataset.w===it.en){done=true;b.classList.add('pp');sfx.pop();hit(it);later(nextQ,1100)}else{b.classList.add('pp','bad');miss(it)}};
  sky.addEventListener('animationend',e=>{if(e.animationName!=='rise'||done||!A()||e.target.dataset.w!==it.en)return;done=true;miss(it);e.target.classList.add('stay');sky.querySelectorAll('.bl:not(.stay)').forEach(b=>{if(!b.classList.contains('pp')){freeze(b);b.classList.add('pp')}});speak(it.en);mood('sad',`날아갔다! 정답은 "${it.en}"`);later(nextQ,1500)})};G.q()},
 mole(){G.q=()=>{const it=cur(),A=guard(),dist=otherW(it,5).map(o=>o.en);let done=false,since=0;
  stage(`<div class="sheet q" style="padding:12px 16px">${qTop(it,'맞는 단어를 든 두더지만 콩!')}</div><div class="yard" id="yd">${Array.from({length:9},(_,k)=>`<div class="hole"><button class="mole" data-h="${k}"><span class="en"></span></button></div>`).join('')}</div>`);
  const ms=[...document.querySelectorAll('.mole')],fast=()=>document.body.classList.contains('alarm');
- const pop=()=>{if(done||!A())return;const free=ms.filter(m=>!m.classList.contains('up'));if(free.length){const m=pick(free),right=since>=2||Math.random()<.38,w=right?it.en:pick(dist);since=right?0:since+1;m.dataset.w=w;m.querySelector('span').textContent=w;m.classList.remove('hit','bad');m.classList.add('up');const tk=Math.random();m.dataset.tk=tk;setTimeout(()=>{if(m.dataset.tk==tk&&!done)m.classList.remove('up')},fast()?1050:1450)}setTimeout(pop,fast()?520:780)};pop();
+ const pop=()=>{if(done||!A())return;const free=ms.filter(m=>!m.classList.contains('up'));if(free.length){const m=pick(free),right=since>=2||Math.random()<.38,w=right?it.en:pick(dist);since=right?0:since+1;m.dataset.w=w;m.querySelector('span').textContent=w;m.classList.remove('hit','bad');m.classList.add('up');const tk=Math.random();m.dataset.tk=tk;setTimeout(()=>{if(m.dataset.tk==tk&&!done)m.classList.remove('up')},fast()?850:1150)}setTimeout(pop,fast()?400:580)};pop();
  $('#yd').onclick=e=>{const m=e.target.closest('.mole');if(!m||done||!A()||!m.classList.contains('up'))return;m.dataset.tk=0;if(m.dataset.w===it.en){done=true;m.classList.add('hit');sfx.pop();hit(it);later(nextQ,1000)}else{m.classList.add('bad');miss(it);setTimeout(()=>m.classList.remove('up'),350)}}};G.q()},
 blank(){G.q=()=>{const it=cur(),A=guard(),L=it.en.split(''),k=Math.floor(Math.random()*L.length),ans=L[k].toLowerCase(),abc='abcdefghijklmnopqrstuvwxyz'.split('').filter(x=>x!==ans),ops=shuf([ans,...shuf(abc).slice(0,3)]);let tries=0,done=false;
  stage(`<div class="sheet q">${qTop(it,'빠진 알파벳은 뭘까?')}<div class="slots en">${L.map((ch,j)=>j===k?'<div class="slot gap" id="gp">?</div>':`<div class="slot f">${esc(ch)}</div>`).join('')}</div><div class="ops4 en" id="os">${ops.map(o=>`<button class="op" data-o="${o}">${o}</button>`).join('')}</div></div>`);
