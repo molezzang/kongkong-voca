@@ -10,7 +10,15 @@
 <meta property="og:title" content="콩콩이 ABC">
 <meta property="og:description" content="듣고, 따라 쓰고, 풍선 팡팡! 6살 알파벳 놀이">
 <meta property="og:url" content="https://molezzang.github.io/kongkong-voca/abc/">
-<meta property="og:image" content="https://molezzang.github.io/kongkong-voca/og.png">
+<meta property="og:image" content="https://molezzang.github.io/kongkong-voca/abc/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffe14d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="콩콩이 ABC">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -470,6 +478,7 @@ const KAKAO=/KAKAOTALK/i.test(navigator.userAgent);
 if(KAKAO){$('#kb').hidden=false;if(/github\.io$/.test(location.hostname)){try{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}catch(e){}}}
 renderMascot();$('#starN').textContent='씨앗 '+S.stars;
 if(S.char)showMap();else showPick();
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>
 </body>
